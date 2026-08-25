@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caden Luu — Data Science Portfolio | UC Berkeley</title>
-  <meta name="description" content="Personal portfolio of Caden Luu, Data Science student at UC Berkeley (Class of 2028). Explore projects in machine learning, statistical modeling, and data analytics." />
+  <meta name="description" content="Personal portfolio of Caden Luu, Data Science student at UC Berkeley (Class of 2028). Machine learning, statistical modeling, and sports analytics." />
   <meta name="keywords" content="Caden Luu, Data Science, UC Berkeley, Machine Learning, Portfolio, Data Analytics, Python, SQL" />
   <meta name="author" content="Caden Luu" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ccff00'/><path d='M20,50 Q50,20 80,50 M20,50 Q50,80 80,50' stroke='%23111' stroke-width='6' fill='none'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23d97746'/><path d='M20,50 Q50,20 80,50 M20,50 Q50,80 80,50' stroke='%23fff' stroke-width='5' fill='none'/></svg>" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Inter (Refined Editorial Sans-Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css" />
@@ -27,64 +27,68 @@
 </head>
 <body class="intro-active">
   <!-- Tennis Intro Animation Overlay / Hero Background -->
-  <div id="intro-container" class="intro-container">
-    <canvas id="tennis-canvas"></canvas>
+  <section id="intro-container" class="intro-container" aria-label="Hero Introduction">
+    <div class="court-overlay"></div>
     
+    <!-- DOM Bouncing Tennis Ball & Ground Shadow -->
+    <div id="ball-stage" class="ball-stage">
+      <div id="ball-shadow" class="ball-shadow"></div>
+      <img id="tennis-ball" class="tennis-ball-img" src="assets/images/tennis-ball.png" alt="Tennis Ball" />
+    </div>
+
+    <!-- Hero Content (Revealed after ball settles) -->
     <div id="hero-reveal-content" class="hero-reveal-content">
-      <div class="hero-badge">
-        <span class="pulse-dot"></span> UC Berkeley &bull; Data Science '28
+      <div class="hero-meta-tag">
+        <span class="meta-dot"></span>
+        <span>UC Berkeley &bull; Data Science '28</span>
       </div>
-      <h1 class="hero-name">Caden <span class="name-accent">Luu</span></h1>
+      <h1 class="hero-name">Caden Luu</h1>
       <p class="hero-subtext">
-        Building data-driven solutions with statistical modeling, machine learning, and scalable pipelines.
+        Data Science undergraduate at UC Berkeley specializing in machine learning, statistical modeling, and sports analytics.
       </p>
       <div class="hero-actions">
-        <a href="#about" class="btn btn-primary" id="explore-btn">
-          <span>Explore My Work</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        <a href="#projects" class="btn btn-primary" id="explore-btn">
+          <span>Explore Projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
         </a>
-        <a href="#projects" class="btn btn-secondary">
-          <span>View Projects</span>
-        </a>
+        <button id="replay-btn" class="btn-replay" aria-label="Replay intro animation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span>Replay</span>
+        </button>
       </div>
-      
-      <!-- Replay Animation Button -->
-      <button id="replay-btn" class="btn-replay" title="Replay intro animation" aria-label="Replay animation">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
-        <span>Replay Intro</span>
-      </button>
     </div>
 
     <!-- Skip button during animation -->
     <button id="skip-intro-btn" class="skip-intro-btn" aria-label="Skip animation">
-      Skip Animation &rarr;
+      Skip &rarr;
     </button>
-  </div>
+  </section>
 
   <!-- Sticky Navigation Bar -->
   <header id="main-header" class="main-header">
     <nav class="nav-container">
       <a href="#" class="nav-logo" aria-label="Home">
-        <span class="logo-ball"></span>
-        <span class="logo-text">Caden</span>
+        <span class="logo-dot"></span>
+        <span class="logo-text">Caden Luu</span>
       </a>
 
       <!-- Desktop Nav Links -->
       <ul class="nav-links" id="nav-links">
-        <li><a href="#about" class="nav-link" data-section="about">About Me</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
         <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
         <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
       </ul>
 
       <!-- Nav Action / Socials -->
       <div class="nav-actions">
         <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub Profile" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
         </a>
-        <a href="#contact" class="btn btn-sm btn-outline">Contact</a>
+        <a href="#contact" class="btn btn-sm btn-outline">Get in Touch</a>
       </div>
 
       <!-- Mobile Hamburger Button -->
@@ -98,14 +102,14 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-drawer" class="mobile-drawer">
       <ul class="mobile-nav-links">
-        <li><a href="#about" class="mobile-nav-link" data-section="about">About Me</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
         <li><a href="#experience" class="mobile-nav-link" data-section="experience">Experience</a></li>
         <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
-        <li><a href="#contact" class="mobile-nav-link" data-section="contact">Get in Touch</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
       </ul>
       <div class="mobile-socials">
-        <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">GitHub Profile</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">LinkedIn Profile</a>
+        <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">LinkedIn</a>
       </div>
     </div>
   </header>
@@ -117,131 +121,84 @@
     <section id="about" class="section about-section">
       <div class="container">
         <div class="section-header reveal-on-scroll">
-          <span class="section-tag">01 // Background</span>
+          <span class="section-tag">01 / Background</span>
           <h2 class="section-title">About Me</h2>
-          <div class="title-bar"></div>
         </div>
 
         <div class="about-grid">
           <!-- Bio & Core Info -->
           <div class="about-text-column reveal-on-scroll">
             <p class="lead-bio">
-              Hello! I'm <strong class="highlight">Caden Luu</strong>, a Data Science student at the 
+              I'm <strong class="text-white">Caden Luu</strong>, a Data Science student at the 
               <strong>University of California, Berkeley</strong> (Class of 2028).
             </p>
             <p class="body-text">
-              I am passionate about turning complex, high-dimensional datasets into actionable insights through statistical analysis, machine learning algorithms, and robust data engineering pipelines. 
+              I focus on transforming complex, high-dimensional data into rigorous analytical insights and deployed predictive systems. My workflow combines statistical foundations, machine learning modeling, and end-to-end data pipelines.
             </p>
             <p class="body-text">
-              My technical interests span <strong>predictive modeling</strong>, <strong>energy & environmental data systems</strong>, and <strong>computer vision in sports analytics</strong> (especially tennis!). When I’m not analyzing data or training models, you can find me on the tennis court practicing serves or exploring California hiking trails.
+              My technical interests include <strong>predictive modeling</strong>, <strong>energy data systems</strong>, and <strong>computer vision in sports analytics</strong>. Outside of data science, I play competitive tennis and explore the trails around the Bay Area.
             </p>
 
             <!-- Key Quick Info Cards -->
-            <div class="info-pills-grid">
-              <div class="info-pill">
-                <span class="pill-label">University</span>
-                <span class="pill-value">UC Berkeley ('28)</span>
+            <div class="info-grid">
+              <div class="info-box">
+                <span class="info-label">University</span>
+                <span class="info-value">UC Berkeley &bull; '28</span>
               </div>
-              <div class="info-pill">
-                <span class="pill-label">Major</span>
-                <span class="pill-value">Data Science</span>
+              <div class="info-box">
+                <span class="info-label">Focus Area</span>
+                <span class="info-value">Data Science &amp; ML</span>
               </div>
-              <div class="info-pill">
-                <span class="pill-label">Location</span>
-                <span class="pill-value">Berkeley, CA</span>
+              <div class="info-box">
+                <span class="info-label">Location</span>
+                <span class="info-value">Berkeley, CA</span>
               </div>
-              <div class="info-pill">
-                <span class="pill-label">Specialties</span>
-                <span class="pill-value">ML & Analytics</span>
+              <div class="info-box">
+                <span class="info-label">Availability</span>
+                <span class="info-value">Summer 2026/2027</span>
               </div>
             </div>
 
             <!-- Skills / Technologies Breakdown -->
             <div class="skills-block">
-              <h3 class="skills-heading">Technical Toolbox</h3>
+              <h3 class="skills-heading">Technical Stack</h3>
               <div class="skills-tags">
-                <span class="skill-badge"><i class="badge-dot"></i>Python</span>
-                <span class="skill-badge"><i class="badge-dot"></i>SQL (PostgreSQL)</span>
-                <span class="skill-badge"><i class="badge-dot"></i>R</span>
-                <span class="skill-badge"><i class="badge-dot"></i>PyTorch</span>
-                <span class="skill-badge"><i class="badge-dot"></i>Scikit-Learn</span>
-                <span class="skill-badge"><i class="badge-dot"></i>Pandas & NumPy</span>
-                <span class="skill-badge"><i class="badge-dot"></i>Tableau / PowerBI</span>
-                <span class="skill-badge"><i class="badge-dot"></i>Git & GitHub</span>
-                <span class="skill-badge"><i class="badge-dot"></i>ETL Pipelines</span>
-                <span class="skill-badge"><i class="badge-dot"></i>FastAPI & Flask</span>
+                <span class="skill-badge">Python</span>
+                <span class="skill-badge">SQL (PostgreSQL)</span>
+                <span class="skill-badge">R</span>
+                <span class="skill-badge">PyTorch</span>
+                <span class="skill-badge">Scikit-Learn</span>
+                <span class="skill-badge">Pandas &amp; NumPy</span>
+                <span class="skill-badge">Tableau</span>
+                <span class="skill-badge">FastAPI</span>
+                <span class="skill-badge">Git &amp; GitHub</span>
+                <span class="skill-badge">ETL Pipelines</span>
               </div>
             </div>
           </div>
 
-          <!-- Profile / Graphic Card -->
+          <!-- Editorial Profile Card -->
           <div class="about-card-column reveal-on-scroll">
             <div class="profile-card">
-              <div class="profile-avatar-wrapper">
-                <!-- Aesthetic modern Data Science avatar placeholder with tennis/tech graphic -->
-                <div class="avatar-placeholder">
-                  <div class="avatar-art">
-                    <svg viewBox="0 0 200 200" class="avatar-svg" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <linearGradient id="avatar-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#003262" />
-                          <stop offset="50%" stop-color="#0e4b88" />
-                          <stop offset="100%" stop-color="#FDB515" />
-                        </linearGradient>
-                        <linearGradient id="ball-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#d4ff00" />
-                          <stop offset="100%" stop-color="#99cc00" />
-                        </linearGradient>
-                      </defs>
-                      <!-- Background circle -->
-                      <circle cx="100" cy="100" r="90" fill="url(#avatar-grad)" opacity="0.9" />
-                      
-                      <!-- Abstract tech / data nodes -->
-                      <g stroke="rgba(255,255,255,0.25)" stroke-width="1.5">
-                        <line x1="60" y1="70" x2="100" y2="50" />
-                        <line x1="100" y1="50" x2="140" y2="75" />
-                        <line x1="140" y1="75" x2="130" y2="125" />
-                        <line x1="130" y1="125" x2="70" y2="120" />
-                        <line x1="70" y1="120" x2="60" y2="70" />
-                        <line x1="100" y1="50" x2="100" y2="100" />
-                      </g>
-                      
-                      <!-- Data Points -->
-                      <circle cx="60" cy="70" r="4" fill="#FDB515" />
-                      <circle cx="100" cy="50" r="5" fill="#00d2ff" />
-                      <circle cx="140" cy="75" r="4" fill="#FDB515" />
-                      <circle cx="130" cy="125" r="4.5" fill="#00d2ff" />
-                      <circle cx="70" cy="120" r="4" fill="#FDB515" />
-
-                      <!-- Monogram / Initials -->
-                      <text x="100" y="112" font-family="'Outfit', sans-serif" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle">CL</text>
-                      
-                      <!-- Tennis ball accent -->
-                      <g transform="translate(132, 130) scale(0.35)">
-                        <circle cx="50" cy="50" r="45" fill="url(#ball-grad)"/>
-                        <path d="M20,50 Q50,20 80,50 M20,50 Q50,80 80,50" stroke="#222" stroke-width="6" fill="none"/>
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-                <div class="status-indicator">
-                  <span class="status-dot"></span> Open to Summer 2026/2027 Opportunities
+              <div class="profile-monogram">CL</div>
+              <div class="profile-details">
+                <h3 class="profile-name">Caden Luu</h3>
+                <p class="profile-role">Data Science Undergrad &bull; UC Berkeley</p>
+                <div class="profile-meta-row">
+                  <span class="status-indicator">
+                    <span class="status-dot"></span> Open to Opportunities
+                  </span>
                 </div>
               </div>
-
-              <div class="profile-card-details">
-                <h4 class="profile-name">Caden Luu</h4>
-                <p class="profile-role">Data Science Undergrad @ UC Berkeley</p>
-                <div class="profile-links">
-                  <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="profile-link-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>BoppingNoodles</span>
-                  </a>
-                  <a href="#contact" class="profile-link-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    <span>Get in Touch</span>
-                  </a>
-                </div>
+              <div class="profile-actions">
+                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="profile-link-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>BoppingNoodles</span>
+                </a>
+                <a href="#contact" class="profile-link-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>Contact Me</span>
+                </a>
               </div>
             </div>
           </div>
@@ -253,103 +210,90 @@
     <section id="experience" class="section experience-section">
       <div class="container">
         <div class="section-header reveal-on-scroll">
-          <span class="section-tag">02 // Journey</span>
+          <span class="section-tag">02 / Experience</span>
           <h2 class="section-title">Work Experience</h2>
-          <div class="title-bar"></div>
         </div>
 
         <div class="timeline-container">
           <!-- Timeline Item 1 -->
           <div class="timeline-item reveal-on-scroll">
-            <div class="timeline-marker">
-              <div class="marker-dot"></div>
-              <div class="marker-line"></div>
+            <div class="timeline-meta">
+              <span class="timeline-period">Summer 2025</span>
+              <span class="timeline-loc">Sacramento, CA</span>
             </div>
-            <div class="timeline-content card">
-              <div class="card-header-row">
-                <div>
-                  <span class="role-badge">Current / Recent</span>
-                  <h3 class="experience-title">Data Analyst Intern</h3>
-                  <h4 class="company-name">State Energy Agency</h4>
-                </div>
-                <div class="timeline-date">Summer 2025 &bull; Sacramento, CA</div>
+            <div class="timeline-card">
+              <div class="card-heading-group">
+                <h3 class="experience-title">Data Analyst Intern</h3>
+                <h4 class="company-name">State Energy Agency</h4>
               </div>
               <p class="experience-summary">
-                Led quantitative data analysis and interactive dashboard development to support statewide renewable energy transition metrics and grid reliability planning.
+                Led quantitative data analysis and dashboard development to support statewide renewable energy transition metrics and grid reliability planning.
               </p>
               <ul class="experience-bullets">
-                <li>Developed automated Python & SQL data pipelines to ingest, clean, and standardize multi-gigabyte hourly energy consumption datasets across regional distribution networks.</li>
-                <li>Designed high-impact interactive visual dashboards in Tableau and Plotly, enabling executive leadership and policy analysts to forecast peak demand trends.</li>
-                <li>Conducted time-series statistical modeling to evaluate grid load fluctuations and renewable generation efficiencies, contributing to state regulatory compliance reports.</li>
+                <li>Developed automated Python &amp; SQL data pipelines to ingest, clean, and standardize multi-gigabyte hourly energy consumption datasets.</li>
+                <li>Designed interactive visual dashboards in Tableau and Plotly, enabling leadership to forecast peak demand trends.</li>
+                <li>Conducted time-series statistical modeling to evaluate grid load fluctuations and renewable generation efficiencies.</li>
               </ul>
               <div class="card-tags">
                 <span class="tag">Python</span>
                 <span class="tag">SQL</span>
                 <span class="tag">Pandas</span>
                 <span class="tag">Tableau</span>
-                <span class="tag">Time-Series Analysis</span>
-                <span class="tag">Energy Modeling</span>
+                <span class="tag">Time-Series</span>
               </div>
             </div>
           </div>
 
           <!-- Timeline Item 2 -->
           <div class="timeline-item reveal-on-scroll">
-            <div class="timeline-marker">
-              <div class="marker-dot"></div>
-              <div class="marker-line"></div>
+            <div class="timeline-meta">
+              <span class="timeline-period">2024</span>
+              <span class="timeline-loc">Bay Area, CA</span>
             </div>
-            <div class="timeline-content card">
-              <div class="card-header-row">
-                <div>
-                  <h3 class="experience-title">Data Engineering & Analytics Intern</h3>
-                  <h4 class="company-name">Prior Technology / Analytics Internship</h4>
-                </div>
-                <div class="timeline-date">2024 &bull; Bay Area, CA</div>
+            <div class="timeline-card">
+              <div class="card-heading-group">
+                <h3 class="experience-title">Data Engineering &amp; Analytics Intern</h3>
+                <h4 class="company-name">Technology &amp; Analytics Internship</h4>
               </div>
               <p class="experience-summary">
-                Engineered ETL pipelines and optimized relational data warehouses to streamline internal reporting workflows and data accessibility.
+                Engineered ETL pipelines and optimized relational data warehouses to streamline reporting workflows and improve query throughput.
               </p>
               <ul class="experience-bullets">
-                <li>Built automated ETL scripts in Python that integrated disparate third-party APIs into centralized PostgreSQL data warehouse schemas.</li>
-                <li>Reduced query runtime by over 40% through index optimization, table partitioning, and query restructuring for high-traffic analytical views.</li>
-                <li>Collaborated closely with cross-functional engineering teams to implement unit tests and anomaly detection checks on inbound data streams.</li>
+                <li>Built automated ETL scripts in Python integrating third-party APIs into centralized PostgreSQL data warehouse schemas.</li>
+                <li>Reduced query runtime by over 40% through index optimization, table partitioning, and query restructuring.</li>
+                <li>Implemented automated data validation tests and anomaly detection checks on inbound data feeds.</li>
               </ul>
               <div class="card-tags">
                 <span class="tag">PostgreSQL</span>
                 <span class="tag">Python</span>
-                <span class="tag">ETL Pipelines</span>
+                <span class="tag">ETL</span>
                 <span class="tag">Git</span>
-                <span class="tag">Data Warehousing</span>
               </div>
             </div>
           </div>
 
-          <!-- Timeline Item 3 (Academic / Leadership) -->
+          <!-- Timeline Item 3 -->
           <div class="timeline-item reveal-on-scroll">
-            <div class="timeline-marker">
-              <div class="marker-dot"></div>
+            <div class="timeline-meta">
+              <span class="timeline-period">2024 &ndash; Present</span>
+              <span class="timeline-loc">Berkeley, CA</span>
             </div>
-            <div class="timeline-content card">
-              <div class="card-header-row">
-                <div>
-                  <h3 class="experience-title">Data Science Researcher & Student Collaborator</h3>
-                  <h4 class="company-name">UC Berkeley Academic Projects & Student Groups</h4>
-                </div>
-                <div class="timeline-date">2024 &ndash; Present &bull; Berkeley, CA</div>
+            <div class="timeline-card">
+              <div class="card-heading-group">
+                <h3 class="experience-title">Data Science Researcher</h3>
+                <h4 class="company-name">UC Berkeley Projects &amp; Student Groups</h4>
               </div>
               <p class="experience-summary">
-                Engaging in applied machine learning research, sports analytics initiatives, and peer workshops within the UC Berkeley Data Science community.
+                Engaging in applied machine learning research, sports biomechanics analytics, and collaborative modeling sprints within the Cal Data Science community.
               </p>
               <ul class="experience-bullets">
                 <li>Researched computer vision and statistical tracking frameworks for sports biomechanics and projectile trajectory modeling.</li>
-                <li>Participated in data hackathons and collaborative modeling sprints tackling environmental sustainability and predictive analytics.</li>
+                <li>Participated in data modeling sprints tackling environmental sustainability and predictive analytics.</li>
               </ul>
               <div class="card-tags">
                 <span class="tag">PyTorch</span>
-                <span class="tag">Statistical Modeling</span>
                 <span class="tag">Computer Vision</span>
-                <span class="tag">Scikit-Learn</span>
+                <span class="tag">Statistical Modeling</span>
               </div>
             </div>
           </div>
@@ -361,25 +305,21 @@
     <section id="projects" class="section projects-section">
       <div class="container">
         <div class="section-header reveal-on-scroll">
-          <span class="section-tag">03 // Portfolio</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <div class="title-bar"></div>
-          <p class="section-subtitle">A curated collection of machine learning models, data pipelines, and analytical tools.</p>
+          <span class="section-tag">03 / Portfolio</span>
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-subtitle">Selected machine learning models, statistical analyses, and data engineering systems.</p>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1: Tennis Analytics -->
           <article class="project-card reveal-on-scroll">
-            <div class="project-card-banner banner-tennis">
-              <div class="banner-icon">
-                <svg width="32" height="32" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#ccff00"/><path d="M20,50 Q50,20 80,50 M20,50 Q50,80 80,50" stroke="#111" stroke-width="6" fill="none"/></svg>
-              </div>
-              <span class="project-category">Sports Vision & Analytics</span>
+            <div class="project-card-header">
+              <span class="project-category">Computer Vision &bull; Sports Analytics</span>
+              <h3 class="project-title">AceVision: Tennis Ball Trajectory &amp; Shot Classifier</h3>
             </div>
             <div class="project-card-body">
-              <h3 class="project-title">AceVision: Tennis Ball Trajectory & Shot Classifier</h3>
               <p class="project-desc">
-                A computer vision system using YOLO and OpenCV to track tennis ball trajectories, classify shot types (serve, topspin, slice), and generate 3D court bounce heatmaps from video footage.
+                A computer vision system using YOLOv8 and OpenCV to track tennis ball trajectories, classify shot types (serve, topspin, slice), and generate 3D court bounce heatmaps from video footage.
               </p>
               <div class="project-tech-stack">
                 <span class="tech-tag">Python</span>
@@ -389,13 +329,8 @@
                 <span class="tech-tag">NumPy</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Source">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Code</span>
-                </a>
-                <a href="#" class="project-link demo-link" aria-label="Project Demo">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                  <span>Live Demo</span>
+                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Source Code</span> &rarr;
                 </a>
               </div>
             </div>
@@ -403,14 +338,11 @@
 
           <!-- Project 2: Energy Forecasting -->
           <article class="project-card reveal-on-scroll">
-            <div class="project-card-banner banner-energy">
-              <div class="banner-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              </div>
-              <span class="project-category">Time Series & Predictive ML</span>
+            <div class="project-card-header">
+              <span class="project-category">Time Series &bull; Predictive ML</span>
+              <h3 class="project-title">GridPulse: Regional Energy Demand Forecaster</h3>
             </div>
             <div class="project-card-body">
-              <h3 class="project-title">GridPulse: Regional Energy Demand Forecaster</h3>
               <p class="project-desc">
                 An ensemble time-series forecasting model combining XGBoost, Prophet, and LSTM architectures to predict California grid power demand across extreme weather events with 94.8% accuracy.
               </p>
@@ -422,13 +354,8 @@
                 <span class="tech-tag">FastAPI</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Source">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Code</span>
-                </a>
-                <a href="#" class="project-link demo-link" aria-label="Project Demo">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                  <span>Interactive App</span>
+                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Source Code</span> &rarr;
                 </a>
               </div>
             </div>
@@ -436,14 +363,11 @@
 
           <!-- Project 3: Cal Housing / Spatial Analytics -->
           <article class="project-card reveal-on-scroll">
-            <div class="project-card-banner banner-geo">
-              <div class="banner-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FDB515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-              </div>
-              <span class="project-category">Spatial Analytics & Modeling</span>
+            <div class="project-card-header">
+              <span class="project-category">Spatial Analytics &bull; Econometrics</span>
+              <h3 class="project-title">BayArea UrbanMetrics: Transit &amp; Property Valuation</h3>
             </div>
             <div class="project-card-body">
-              <h3 class="project-title">BayArea UrbanMetrics: Real Estate & Transit Valuation</h3>
               <p class="project-desc">
                 Spatial econometric analysis investigating the correlation between BART transit proximity, rezoning policies, and property values across the San Francisco Bay Area.
               </p>
@@ -455,13 +379,8 @@
                 <span class="tech-tag">SQL</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Source">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Code</span>
-                </a>
-                <a href="#" class="project-link demo-link" aria-label="Project Demo">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                  <span>Notebook</span>
+                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Source Code</span> &rarr;
                 </a>
               </div>
             </div>
@@ -469,32 +388,23 @@
 
           <!-- Project 4: NLP / Sentiment -->
           <article class="project-card reveal-on-scroll">
-            <div class="project-card-banner banner-nlp">
-              <div class="banner-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              </div>
-              <span class="project-category">NLP & Transformer Fine-Tuning</span>
+            <div class="project-card-header">
+              <span class="project-category">NLP &bull; Transformers</span>
+              <h3 class="project-title">FinPulse: Earnings Call Sentiment Analyzer</h3>
             </div>
             <div class="project-card-body">
-              <h3 class="project-title">FinPulse: Financial Earnings Call Sentiment Analyzer</h3>
               <p class="project-desc">
-                Fine-tuned RoBERTa transformer architecture on quarterly 10-K disclosures and earnings call transcripts to extract market sentiment signals and management outlook metrics.
+                Fine-tuned RoBERTa transformer architecture on quarterly 10-K disclosures and earnings call transcripts to extract market sentiment signals and executive tone metrics.
               </p>
               <div class="project-tech-stack">
                 <span class="tech-tag">PyTorch</span>
                 <span class="tech-tag">HuggingFace</span>
                 <span class="tech-tag">Transformers</span>
                 <span class="tech-tag">Streamlit</span>
-                <span class="tech-tag">Docker</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Source">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Code</span>
-                </a>
-                <a href="#" class="project-link demo-link" aria-label="Project Demo">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                  <span>Live App</span>
+                <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Source Code</span> &rarr;
                 </a>
               </div>
             </div>
@@ -508,17 +418,17 @@
       <div class="container">
         <div class="contact-card reveal-on-scroll">
           <div class="contact-header">
-            <span class="section-tag">04 // Connect</span>
+            <span class="section-tag">04 / Connect</span>
             <h2 class="contact-title">Let's Connect</h2>
             <p class="contact-subtitle">
-              Whether you'd like to discuss data science opportunities, collaborate on a project, or chat about tennis analytics, feel free to reach out!
+              Whether you'd like to discuss data science opportunities, collaborate on a project, or talk about sports analytics, feel free to reach out.
             </p>
           </div>
 
           <div class="contact-methods">
             <a href="mailto:caden@berkeley.edu" class="contact-method-card">
               <div class="contact-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               </div>
               <div class="contact-info">
                 <span class="method-title">Email</span>
@@ -528,17 +438,17 @@
 
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-method-card">
               <div class="contact-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
               </div>
               <div class="contact-info">
                 <span class="method-title">LinkedIn</span>
-                <span class="method-val">Connect with Caden Luu</span>
+                <span class="method-val">linkedin.com/in/cadenluu</span>
               </div>
             </a>
 
             <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="contact-method-card">
               <div class="contact-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               </div>
               <div class="contact-info">
                 <span class="method-title">GitHub</span>
@@ -556,11 +466,11 @@
     <div class="container footer-content">
       <div class="footer-left">
         <p class="footer-copy">&copy; <span id="current-year">2026</span> Caden Luu. All rights reserved.</p>
-        <p class="footer-sub">UC Berkeley Data Science &bull; Designed & Built with Vanilla HTML/CSS/JS</p>
+        <p class="footer-sub">UC Berkeley Data Science</p>
       </div>
       <div class="footer-right">
         <a href="#intro-container" class="back-to-top-btn" aria-label="Back to top">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
           <span>Back to Top</span>
         </a>
       </div>

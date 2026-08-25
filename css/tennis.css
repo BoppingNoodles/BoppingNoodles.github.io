@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TENNIS HERO & REAL PHOTOGRAPHY ANIMATION STYLES
+   TENNIS COURT HERO SECTION STYLES
    ========================================================================== */
 
 /* Hero Container with Photographic Court Background */
@@ -29,99 +29,13 @@
   pointer-events: none;
 }
 
-/* Ball Animation Stage */
-.ball-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-/* Real Tennis Ball Image */
-.tennis-ball-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  transform-origin: center center;
-  will-change: transform, opacity;
-  pointer-events: none;
-  opacity: 1;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
-}
-
-/* Ball Ground Contact Shadow */
-.ball-shadow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 52px;
-  height: 14px;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 72%);
-  border-radius: 50%;
-  transform-origin: center center;
-  will-change: transform, opacity;
-  pointer-events: none;
-  opacity: 0;
-}
-
-/* Skip Intro Button */
-.skip-intro-btn {
-  position: absolute;
-  bottom: 28px;
-  right: 28px;
-  z-index: 20;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  background: rgba(12, 16, 21, 0.85);
-  border: 1px solid var(--border-subtle);
-  padding: 8px 16px;
-  border-radius: var(--radius);
-  backdrop-filter: blur(8px);
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: all var(--transition);
-  pointer-events: auto;
-}
-
-.skip-intro-btn.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.skip-intro-btn:hover {
-  color: var(--text-main);
-  border-color: var(--border-hover);
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.skip-intro-btn.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Hero Content Revealed */
-.hero-reveal-content {
+/* Hero Content */
+.hero-content {
   position: relative;
   z-index: 10;
   text-align: center;
   max-width: 780px;
   padding: 0 24px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.hero-reveal-content.revealed {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
 }
 
 /* Hero Meta Tag */
@@ -174,34 +88,4 @@
   justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
-}
-
-/* Replay Button */
-.btn-replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-subtle);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle);
-  padding: 10px 16px;
-  border-radius: var(--radius);
-  transition: all var(--transition);
-  cursor: pointer;
-}
-
-.btn-replay:hover {
-  color: var(--text-main);
-  border-color: var(--border-hover);
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.btn-replay svg {
-  transition: transform 0.3s ease;
-}
-
-.btn-replay:hover svg {
-  transform: rotate(-45deg);
 }

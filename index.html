@@ -25,19 +25,13 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/tennis.css" />
 </head>
-<body class="intro-active">
-  <!-- Tennis Intro Animation Overlay / Hero Background -->
-  <section id="intro-container" class="intro-container" aria-label="Hero Introduction">
+<body>
+  <!-- Hero Section with Photographic Court Background -->
+  <section id="hero" class="intro-container" aria-label="Hero Introduction">
     <div class="court-overlay"></div>
-    
-    <!-- DOM Bouncing Tennis Ball & Ground Shadow -->
-    <div id="ball-stage" class="ball-stage">
-      <div id="ball-shadow" class="ball-shadow"></div>
-      <img id="tennis-ball" class="tennis-ball-img" src="assets/images/tennis-ball.png" alt="Tennis Ball" />
-    </div>
 
-    <!-- Hero Content (Revealed after ball settles) -->
-    <div id="hero-reveal-content" class="hero-reveal-content">
+    <!-- Hero Content -->
+    <div class="hero-content">
       <div class="hero-meta-tag">
         <span class="meta-dot"></span>
         <span>UC Berkeley &bull; Data Science '28</span>
@@ -51,17 +45,11 @@
           <span>Explore Projects</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
         </a>
-        <button id="replay-btn" class="btn-replay" aria-label="Replay intro animation">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
-          <span>Replay</span>
-        </button>
+        <a href="#about" class="btn btn-outline">
+          <span>About Me</span>
+        </a>
       </div>
     </div>
-
-    <!-- Skip button during animation -->
-    <button id="skip-intro-btn" class="skip-intro-btn" aria-label="Skip animation">
-      Skip &rarr;
-    </button>
   </section>
 
   <!-- Sticky Navigation Bar -->
@@ -114,7 +102,7 @@
     </div>
   </header>
 
-  <!-- Main Content (revealed after intro or on scroll) -->
+  <!-- Main Content -->
   <main id="main-content" class="main-content">
 
     <!-- ABOUT ME SECTION -->
@@ -469,7 +457,7 @@
         <p class="footer-sub">UC Berkeley Data Science</p>
       </div>
       <div class="footer-right">
-        <a href="#intro-container" class="back-to-top-btn" aria-label="Back to top">
+        <a href="#hero" class="back-to-top-btn" aria-label="Back to top">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
           <span>Back to Top</span>
         </a>
@@ -478,7 +466,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/tennis-court.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

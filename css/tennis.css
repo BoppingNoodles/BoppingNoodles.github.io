@@ -38,29 +38,6 @@
   padding: 0 24px;
 }
 
-/* Hero Meta Tag */
-.hero-meta-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle);
-  padding: 6px 14px;
-  border-radius: var(--radius);
-  margin-bottom: 24px;
-  letter-spacing: 0.02em;
-}
-
-.meta-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent-clay);
-}
-
 /* Hero Heading */
 .hero-name {
   font-size: clamp(3rem, 7vw, 5.5rem);

@@ -568,8 +568,14 @@ ul {
 .timeline-meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 12px;
   padding-top: 24px;
+}
+
+.timeline-meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .timeline-period {
@@ -581,6 +587,38 @@ ul {
 .timeline-loc {
   font-size: 0.8rem;
   color: var(--text-subtle);
+}
+
+.timeline-logo-wrap {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  min-height: 72px;
+  max-width: 72px;
+  max-height: 72px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.timeline-item:hover .timeline-logo-wrap {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.timeline-company-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .timeline-card {
@@ -906,7 +944,22 @@ ul {
     padding-top: 0;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
+  }
+
+  .timeline-logo-wrap {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    min-height: 54px;
+    max-width: 54px;
+    max-height: 54px;
+  }
+
+  .timeline-company-logo {
+    width: 54px;
+    height: 54px;
   }
 
   .nav-links {

@@ -142,16 +142,13 @@ ul {
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.22rem;
   letter-spacing: -0.02em;
   color: var(--text-main);
 }
 
 .logo-dot {
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent-clay);
-  border-radius: 50%;
+  display: none;
 }
 
 .nav-links {
@@ -161,7 +158,7 @@ ul {
 }
 
 .nav-link {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--text-muted);
   padding: 6px 14px;
@@ -357,7 +354,7 @@ ul {
 }
 
 .section-title {
-  font-size: 2.2rem;
+  font-size: 2.85rem;
   letter-spacing: -0.03em;
   color: var(--text-main);
 }
@@ -604,7 +601,7 @@ ul {
 }
 
 .experience-title {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: 600;
 }
 
@@ -693,7 +690,7 @@ ul {
 }
 
 .project-title {
-  font-size: 1.18rem;
+  font-size: 1.4rem;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -765,7 +762,7 @@ ul {
 }
 
 .contact-title {
-  font-size: 2.2rem;
+  font-size: 2.85rem;
   margin-top: 6px;
   margin-bottom: 12px;
 }
@@ -927,7 +924,7 @@ ul {
   }
 
   .section-title {
-    font-size: 1.8rem;
+    font-size: 2.25rem;
   }
 
   .timeline-card {
@@ -943,6 +940,6 @@ ul {
   }
 
   .contact-title {
-    font-size: 1.8rem;
+    font-size: 2.25rem;
   }
 }

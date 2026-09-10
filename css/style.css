@@ -127,6 +127,12 @@ ul {
   transition: background 0.3s ease;
 }
 
+.main-header.drawer-open {
+  background: #0c1015;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .nav-container {
   max-width: var(--max-width);
   height: 100%;
@@ -233,9 +239,11 @@ ul {
   top: var(--header-height);
   left: 0;
   width: 100%;
-  background: rgba(12, 16, 21, 0.98);
-  backdrop-filter: blur(16px);
+  background: #0c1015 !important; /* 100% opaque solid background to prevent bleed-through */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.95);
   padding: 24px 28px;
   display: flex;
   flex-direction: column;
@@ -243,11 +251,37 @@ ul {
   transform: translateY(-100%);
   opacity: 0;
   pointer-events: none;
-  transition: all 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  z-index: 105;
 }
 
 .mobile-drawer.open {
   transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.menu-open .hero-content,
+body:has(#mobile-drawer.open) .hero-content {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-backdrop.open {
   opacity: 1;
   pointer-events: auto;
 }
@@ -268,7 +302,7 @@ ul {
 
 .mobile-nav-link.active,
 .mobile-nav-link:hover {
-  color: var(--text-main);
+  color: var(--accent-clay);
 }
 
 .mobile-socials {
@@ -345,11 +379,11 @@ ul {
 
 .section-tag {
   display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-subtle);
+  color: var(--accent-clay);
   margin-bottom: 8px;
 }
 
@@ -735,11 +769,11 @@ ul {
 
 .project-category {
   display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-subtle);
+  color: var(--accent-clay);
   margin-bottom: 8px;
 }
 
@@ -787,15 +821,16 @@ ul {
 .project-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.88rem;
+  gap: 6px;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--text-main);
-  transition: color var(--transition-fast);
+  color: var(--accent-clay);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .project-link:hover {
-  color: var(--accent-clay);
+  color: #ea8a5b;
+  transform: translateX(3px);
 }
 
 /* ==========================================================================
@@ -848,9 +883,18 @@ ul {
 }
 
 .contact-method-card:hover {
-  border-color: var(--border-hover);
+  border-color: rgba(217, 119, 70, 0.35);
   background: var(--bg-surface-hover);
   transform: translateY(-2px);
+}
+
+.contact-method-card:hover .contact-icon {
+  background: var(--accent-clay-subtle);
+  color: var(--accent-clay);
+}
+
+.contact-method-card:hover .method-val {
+  color: var(--accent-clay);
 }
 
 .contact-icon {
@@ -863,6 +907,7 @@ ul {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: all var(--transition-fast);
 }
 
 .contact-info {
@@ -994,12 +1039,37 @@ ul {
     justify-self: start;
   }
 
-  .nav-links {
+  .nav-links,
+  .nav-actions {
     display: none;
   }
 
   .mobile-menu-btn {
     display: flex;
+  }
+
+  .mobile-drawer {
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: 32px 28px 48px;
+    gap: 28px;
+  }
+
+  .mobile-nav-links {
+    gap: 16px;
+  }
+
+  .mobile-nav-link {
+    font-size: 1.35rem;
+    padding: 12px 0;
+  }
+
+  .mobile-socials {
+    margin-top: auto;
+    padding-top: 24px;
+    gap: 12px;
   }
 }
 

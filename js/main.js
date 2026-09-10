@@ -16,20 +16,30 @@ document.addEventListener('DOMContentLoaded', () => {
   // Mobile Menu Toggle
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileBackdrop = document.getElementById('mobile-backdrop');
+  const mainHeader = document.getElementById('main-header');
 
   if (mobileBtn && mobileDrawer) {
-    mobileBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
+    const toggleMenu = (open) => {
+      const isOpen = typeof open === 'boolean' ? open : !mobileDrawer.classList.contains('open');
+      mobileDrawer.classList.toggle('open', isOpen);
       mobileBtn.classList.toggle('active', isOpen);
-    });
+      if (mainHeader) mainHeader.classList.toggle('drawer-open', isOpen);
+      if (mobileBackdrop) mobileBackdrop.classList.toggle('open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+
+    mobileBtn.addEventListener('click', () => toggleMenu());
+
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener('click', () => toggleMenu(false));
+    }
 
     // Close mobile drawer when clicking any nav link
     const mobileLinks = document.querySelectorAll('.mobile-nav-link');
     mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        mobileBtn.classList.remove('active');
-      });
+      link.addEventListener('click', () => toggleMenu(false));
     });
   }
 

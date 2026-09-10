@@ -38,6 +38,18 @@
   padding: 0 24px;
 }
 
+/* Staggered Hero Entrance Animations */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Hero Heading */
 .hero-name {
   font-size: clamp(3rem, 7vw, 5.5rem);
@@ -46,6 +58,8 @@
   line-height: 1.05;
   color: var(--text-main);
   margin-bottom: 20px;
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
 }
 
 /* Hero Subtext */
@@ -56,6 +70,8 @@
   margin: 0 auto 36px;
   line-height: 1.65;
   font-weight: 400;
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
 }
 
 /* Hero Action Group */
@@ -65,4 +81,16 @@
   justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name,
+  .hero-subtext,
+  .hero-actions {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
 }

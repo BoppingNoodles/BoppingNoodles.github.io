@@ -1,16 +1,40 @@
 /**
  * Main Portfolio Interactions:
- * - Scrollspy Active Nav Highlighting
+ * - WebP Feature Detection
+ * - Scrollspy Active Nav Highlighting (RAF-throttled)
  * - Smooth Scrolling with Header Offset
  * - Scroll-Triggered Reveal Animations (IntersectionObserver)
  * - Mobile Navigation Menu Toggle
+ * - Profile Image Error Handling
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // WebP feature detection for CSS background fallback
+  const checkWebP = () => {
+    const canvas = document.createElement('canvas');
+    if (canvas.getContext && canvas.getContext('2d')) {
+      const isWebP = canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+      if (!isWebP) {
+        document.documentElement.classList.add('no-webp');
+      }
+    }
+  };
+  checkWebP();
+
   // Update footer year dynamically
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
+  }
+
+  // Profile image error handling (replaces inline onerror)
+  const profileImg = document.getElementById('profile-img');
+  const photoPlaceholder = document.getElementById('photo-placeholder');
+  if (profileImg && photoPlaceholder) {
+    profileImg.addEventListener('error', () => {
+      profileImg.parentElement.style.display = 'none'; // hide <picture>
+      photoPlaceholder.style.display = 'flex';
+    });
   }
 
   // Mobile Menu Toggle
@@ -55,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const headerHeight = document.getElementById('main-header')?.offsetHeight || 72;
         const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerHeight + 10;
+        const offsetPosition = elementPosition + window.scrollY - headerHeight + 10;
 
         window.scrollTo({
           top: offsetPosition,
@@ -72,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('revealed');
-          // Optionally unobserve once revealed for performance
+          // Unobserve once revealed for performance
           observer.unobserve(entry.target);
         }
       });
@@ -86,13 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // Scrollspy: Highlight Active Nav Link on Scroll
+  // Scrollspy: Highlight Active Nav Link on Scroll (RAF-throttled)
   const sections = document.querySelectorAll('section[id]');
   const desktopNavItems = document.querySelectorAll('.nav-links .nav-link');
   const mobileNavItems = document.querySelectorAll('.mobile-nav-links .mobile-nav-link');
 
+  let scrollTicking = false;
+
   function updateActiveNav() {
-    const scrollPosition = window.pageYOffset;
+    const scrollPosition = window.scrollY;
     const headerHeight = document.getElementById('main-header')?.offsetHeight || 72;
 
     let currentSectionId = '';
@@ -124,8 +150,17 @@ document.addEventListener('DOMContentLoaded', () => {
         link.classList.remove('active');
       }
     });
+
+    scrollTicking = false;
   }
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  function onScroll() {
+    if (!scrollTicking) {
+      requestAnimationFrame(updateActiveNav);
+      scrollTicking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
   updateActiveNav();
 });

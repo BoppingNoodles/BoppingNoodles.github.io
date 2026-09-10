@@ -12,6 +12,17 @@
   <meta property="og:title" content="Caden Luu — Data Science Portfolio" />
   <meta property="og:description" content="UC Berkeley Data Science student ('28). Data pipelines, geospatial analytics, and applied machine learning." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://boppingnoodles.github.io/assets/images/og-image.png" />
+  <meta property="og:url" content="https://boppingnoodles.github.io/" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caden Luu — Data Science Portfolio" />
+  <meta name="twitter:description" content="UC Berkeley Data Science student ('28). Data pipelines, geospatial analytics, and applied machine learning." />
+  <meta name="twitter:image" content="https://boppingnoodles.github.io/assets/images/og-image.png" />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://boppingnoodles.github.io/" />
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23d97746'/><path d='M20,50 Q50,20 80,50 M20,50 Q50,80 80,50' stroke='%23fff' stroke-width='5' fill='none'/></svg>" />
@@ -22,8 +33,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=12" />
-  <link rel="stylesheet" href="css/tennis.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=13" />
+  <link rel="stylesheet" href="css/tennis.css?v=3" />
 </head>
 <body>
   <!-- Hero Section with Photographic Court Background -->
@@ -167,11 +178,14 @@
           <!-- Profile Photo Frame -->
           <div class="about-card-column reveal-on-scroll">
             <div class="profile-photo-card">
-              <img src="assets/images/ProfessionalPhoto.png" alt="Caden Luu" class="profile-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="photo-placeholder" style="display: none;">
+              <picture>
+                <source srcset="assets/images/ProfessionalPhoto.webp" type="image/webp" />
+                <img src="assets/images/ProfessionalPhoto.png" alt="Caden Luu" class="profile-photo" loading="lazy" id="profile-img" />
+              </picture>
+              <div class="photo-placeholder" id="photo-placeholder" style="display: none;">
                 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="placeholder-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                 <span class="placeholder-title">Portrait Photo</span>
-                <span class="placeholder-hint"><code>assets/images/ProfessionalPhoto.png</code></span>
+                <span class="placeholder-hint"><code>assets/images/ProfessionalPhoto.webp</code></span>
               </div>
             </div>
           </div>
@@ -390,6 +404,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

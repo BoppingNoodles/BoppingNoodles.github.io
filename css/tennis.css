@@ -9,13 +9,18 @@
   height: 100vh;
   min-height: 600px;
   overflow: hidden;
-  background-image: url('../assets/images/tennis-court.jpg');
+  background-image: url('../assets/images/tennis-court.webp');
   background-position: center 65%;
   background-size: cover;
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Fallback for browsers that don't support WebP */
+.no-webp .intro-container {
+  background-image: url('../assets/images/tennis-court.jpg');
 }
 
 /* Editorial Dark Overlay / Vignette */

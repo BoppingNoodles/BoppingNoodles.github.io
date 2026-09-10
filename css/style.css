@@ -619,6 +619,10 @@ ul {
   display: block;
 }
 
+.experience-logo-cec {
+  transform: scale(1.08);
+}
+
 .experience-title {
   grid-column: 2;
   grid-row: 1;

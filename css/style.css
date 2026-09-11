@@ -207,6 +207,46 @@ ul {
   background: rgba(255, 255, 255, 0.06);
 }
 
+.nav-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.nav-resume-btn:hover {
+  color: var(--text-main);
+  border-color: var(--accent-clay);
+  background: var(--accent-clay-subtle);
+  transform: translateY(-1px);
+}
+
+.mobile-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-color: var(--border);
+  color: var(--text-main);
+  transition: all var(--transition-fast);
+}
+
+.mobile-resume-btn:hover {
+  border-color: var(--accent-clay);
+  background: var(--accent-clay-subtle);
+  color: var(--text-main);
+}
+
 /* Mobile Hamburger */
 .mobile-menu-btn {
   display: none;
@@ -655,6 +695,28 @@ body:has(#mobile-drawer.open) .hero-content {
 
 .experience-logo-cec {
   transform: scale(1.08);
+}
+
+.experience-logo-interlinked {
+  background: #030712;
+  border-color: rgba(54, 141, 201, 0.3);
+  padding: 0;
+  overflow: hidden;
+}
+
+.timeline-card:hover .experience-logo-interlinked {
+  border-color: rgba(54, 141, 201, 0.7);
+  box-shadow: 0 0 14px rgba(54, 141, 201, 0.3);
+}
+
+.timeline-card:has(.experience-bullets:empty:last-child) .experience-header {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.experience-bullets:empty {
+  display: none;
 }
 
 .experience-title {

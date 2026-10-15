@@ -1,366 +1,177 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caden Luu — Data Science & Systems Portfolio | UC Berkeley</title>
-  <meta name="description" content="Portfolio of Caden Luu, Data Science student at UC Berkeley ('28). Data pipelines, geospatial modeling, energy regulatory systems, and applied machine learning." />
-  <meta name="keywords" content="Caden Luu, Data Science, UC Berkeley, Geospatial Analytics, Machine Learning, Python, SQL, Snowflake, GeoPandas" />
+  <title>Caden Luu — Portfolio</title>
+  <meta name="description" content="Portfolio of Caden Luu. Data pipelines, spatial datasets, and applied machine learning." />
   <meta name="author" content="Caden Luu" />
 
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Caden Luu — Data Science & Systems Portfolio" />
-  <meta property="og:description" content="UC Berkeley Data Science student ('28). Data pipelines, geospatial analytics, and applied machine learning." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Caden Luu — Portfolio" />
+  <meta property="og:description" content="Data science, data pipelines, and spatial modeling." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://boppingnoodles.github.io/assets/images/og-image.png" />
   <meta property="og:url" content="https://boppingnoodles.github.io/" />
 
-  <!-- Twitter Card Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Caden Luu — Data Science & Systems Portfolio" />
-  <meta name="twitter:description" content="UC Berkeley Data Science student ('28). Data pipelines, geospatial analytics, and applied machine learning." />
-  <meta name="twitter:image" content="https://boppingnoodles.github.io/assets/images/og-image.png" />
-
   <!-- Canonical URL -->
   <link rel="canonical" href="https://boppingnoodles.github.io/" />
 
-  <!-- Telemetry Favicon (Emerald / Slate) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f151e'/><circle cx='50' cy='50' r='30' fill='none' stroke='%230d9488' stroke-width='6'/><circle cx='50' cy='50' r='8' fill='%2314b8a6'/><line x1='15' y1='50' x2='85' y2='50' stroke='%230d9488' stroke-width='3' stroke-dasharray='4,4'/><line x1='50' y1='15' x2='50' y2='85' stroke='%230d9488' stroke-width='3' stroke-dasharray='4,4'/></svg>" />
+  <!-- Clean Editorial Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e4636'/><text x='50' y='65' font-family='Georgia, serif' font-size='56' fill='%23fbf9f5' text-anchor='middle'>C</text></svg>" />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Newsreader (Serif) & Inter (Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <link rel="stylesheet" href="css/style.css?v=22" />
 </head>
 <body>
 
-  <!-- Sticky Telemetry Header -->
+  <!-- Navigation Header -->
   <header id="main-header" class="main-header">
-    <div class="nav-container">
-      <a href="#" class="nav-logo" aria-label="Caden Luu Home">
-        <div class="nav-logo-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <line x1="12" y1="3" x2="12" y2="21"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-          </svg>
-        </div>
-        <div style="display: flex; flex-direction: column;">
-          <span>Caden Luu</span>
-          <span class="nav-logo-sub">UC Berkeley // Data Science</span>
-        </div>
-      </a>
+    <div class="container nav-container">
+      <a href="#" class="nav-logo" aria-label="Caden Luu home">Caden Luu</a>
 
-      <!-- Desktop Nav Links -->
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
-          <li><a href="#background" class="nav-link" data-section="background">Background</a></li>
-          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="nav-links-wrap">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
 
-      <!-- Nav Actions & Socials -->
-      <div class="nav-actions">
-        <a href="Caden_Luu_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn" title="View Resume (PDF)">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-            <polyline points="10 9 9 9 8 9"></polyline>
-          </svg>
+        <a href="Caden_Luu_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-link">
           <span>Resume</span>
-        </a>
-        <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub Profile" aria-label="GitHub">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-        </a>
-        <a href="https://linkedin.com/in/caden-luu" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
           </svg>
         </a>
       </div>
 
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <!-- Mobile Menu Toggle Button -->
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
       </button>
     </div>
 
     <!-- Mobile Drawer -->
     <div id="mobile-drawer" class="mobile-drawer">
       <ul class="mobile-nav-links">
-        <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
-        <li><a href="#experience" class="mobile-nav-link" data-section="experience">Experience</a></li>
-        <li><a href="#background" class="mobile-nav-link" data-section="background">Background</a></li>
-        <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
       </ul>
-      <div class="mobile-socials">
-        <a href="Caden_Luu_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full btn-mono">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-          </svg>
-          <span>Resume (PDF)</span>
-        </a>
-        <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full btn-mono">GitHub Profile</a>
-        <a href="https://linkedin.com/in/caden-luu" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full btn-mono">LinkedIn Profile</a>
-      </div>
+      <a href="Caden_Luu_Resume.pdf" target="_blank" rel="noopener noreferrer" class="mobile-resume-link">
+        <span>Resume (PDF)</span>
+      </a>
     </div>
   </header>
-  <div id="mobile-backdrop" class="mobile-backdrop"></div>
 
-  <!-- Main Content -->
   <main id="main-content">
 
-    <!-- HERO SECTION: GEOSPATIAL & ENERGY SYSTEMS TELEMETRY -->
-    <section id="hero" class="hero-telemetry-section" aria-label="Hero Overview">
-      <!-- Background Vector Cartography Grid -->
-      <div class="hero-cartography-canvas" aria-hidden="true">
-        <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Concentric Range Rings (Buffer analysis motif) -->
-          <circle cx="380" cy="300" r="80" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.3"></circle>
-          <circle cx="380" cy="300" r="160" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.25"></circle>
-          <circle cx="380" cy="300" r="240" stroke="currentColor" stroke-width="1" opacity="0.15"></circle>
-          <circle cx="380" cy="300" r="320" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" opacity="0.1"></circle>
-          
-          <!-- Coordinate Crosshairs -->
-          <line x1="40" y1="300" x2="580" y2="300" stroke="currentColor" stroke-width="1" opacity="0.2"></line>
-          <line x1="380" y1="40" x2="380" y2="560" stroke="currentColor" stroke-width="1" opacity="0.2"></line>
-          
-          <!-- Spatial Nodes -->
-          <circle cx="380" cy="300" r="4" fill="var(--telemetry-teal-bright)"></circle>
-          <circle cx="440" cy="240" r="3" fill="var(--telemetry-amber)"></circle>
-          <circle cx="320" cy="360" r="3" fill="var(--telemetry-teal-bright)"></circle>
-          <circle cx="480" cy="360" r="3" fill="var(--telemetry-teal-bright)"></circle>
-          
-          <!-- Distance Vector Rays -->
-          <line x1="380" y1="300" x2="440" y2="240" stroke="var(--telemetry-teal-bright)" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"></line>
-          <line x1="380" y1="300" x2="320" y2="360" stroke="var(--telemetry-teal-bright)" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"></line>
-        </svg>
-      </div>
-
-      <div class="container hero-container">
-        <!-- Lead Content -->
-        <div class="hero-lead-col">
-          <div class="telemetry-status-bar">
-            <span class="status-beacon"></span>
-            <span>UC BERKELEY // DATA SCIENCE &amp; SPATIAL SYSTEMS</span>
-          </div>
-
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section" aria-label="Introduction">
+      <div class="container hero-grid">
+        <div class="hero-copy">
           <h1 class="hero-title">Caden Luu</h1>
-
-          <p class="hero-subheadline">
-            Data Science student at the <strong>University of California, Berkeley</strong> ('28). Engineering cloud data pipelines, geospatial decision frameworks, and applied machine learning models for energy systems and urban infrastructure.
+          <p class="hero-intro">
+            I'm a data science student at UC Berkeley. I build pipelines that turn messy regulatory filings, real estate transactions, and spatial datasets into verified models.
           </p>
-
-          <div class="hero-action-bar">
-            <a href="#projects" class="btn btn-primary" id="explore-projects-btn">
-              <span>View Selected Projects</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="Caden_Luu_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-mono">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-              </svg>
-              <span>Inspect Resume (PDF)</span>
-            </a>
-            <a href="#contact" class="btn btn-outline">
-              <span>Get in Touch</span>
-            </a>
-          </div>
-
-          <!-- Structured Telemetry Datum Grid -->
-          <div class="hero-datum-panel">
-            <div class="datum-item">
-              <span class="datum-label">Affiliation</span>
-              <span class="datum-value datum-value-cal">UC Berkeley &bull; Class of 2028</span>
-            </div>
-            <div class="datum-item">
-              <span class="datum-label">Spatial Datum</span>
-              <span class="datum-value">37.8719&deg; N, 122.2585&deg; W</span>
-            </div>
-            <div class="datum-item">
-              <span class="datum-label">Core Focus</span>
-              <span class="datum-value">Energy Regs &bull; Spatial ML &bull; ETL</span>
-            </div>
-            <div class="datum-item">
-              <span class="datum-label">Leadership</span>
-              <span class="datum-value">PM @ Open Project &bull; Eagle Scout</span>
-            </div>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#contact" class="btn-secondary">Contact</a>
+            <a href="mailto:cadenhuyl@gmail.com" class="hero-email-link">cadenhuyl@gmail.com</a>
           </div>
         </div>
 
-        <!-- Telemetry Sidebar Card -->
-        <aside class="hero-telemetry-card" aria-label="Analytical Telemetry Summary">
-          <div class="telemetry-card-header">
-            <span class="telemetry-card-title">Systems Telemetry</span>
-            <span class="telemetry-coords">BAY AREA, CA</span>
-          </div>
-          <div class="telemetry-stats-list">
-            <div class="stat-entry">
-              <span class="stat-metric">9,129</span>
-              <span class="stat-caption">California Census tracts analyzed across statewide EV gap models</span>
-            </div>
-            <div class="stat-entry">
-              <span class="stat-metric">500,000+</span>
-              <span class="stat-caption">Records ingested and verified via IQR outlier detection pipelines</span>
-            </div>
-            <div class="stat-entry">
-              <span class="stat-metric">80+</span>
-              <span class="stat-caption">Petroleum energy companies monitored for state regulatory compliance</span>
-            </div>
-            <div class="stat-entry">
-              <span class="stat-metric">0.63 R&sup2;</span>
-              <span class="stat-caption">Predictive accuracy on urban food accessibility regression models</span>
-            </div>
-          </div>
-        </aside>
+        <div class="hero-portrait-wrap">
+          <figure class="hero-portrait-figure">
+            <picture>
+              <source srcset="assets/images/ProfessionalPhoto.webp" type="image/webp" />
+              <img src="assets/images/ProfessionalPhoto.png" alt="Portrait of Caden Luu" class="hero-portrait-img" width="600" height="900" />
+            </picture>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 1: SELECTED PROJECTS -->
-    <section id="projects" class="section section-divider" aria-label="Selected Projects">
+    <!-- SECTION: PROJECTS -->
+    <section id="projects" class="section" aria-label="Projects">
       <div class="container">
-        <header class="section-head">
-          <span class="section-eyebrow">Analytical Dossiers</span>
-          <h2 class="section-heading">Selected Projects</h2>
-          <p class="section-description">
-            Geospatial pipelines, predictive machine learning systems, and interactive analytical tooling built to address real-world resource allocation.
-          </p>
+        <header class="section-header">
+          <h2 class="section-title">Projects</h2>
         </header>
 
-        <div class="project-dossiers">
-          <!-- Project 1: California Electric Vehicle Analytics -->
-          <article class="project-dossier-entry">
-            <div class="project-dossier-media">
+        <div class="projects-list">
+          <!-- Project 1: California EV Transition & Fuel Station Analytics -->
+          <article class="project-item">
+            <div class="project-image-frame">
               <picture>
                 <source srcset="assets/images/projects/california_ev_analytics.webp" type="image/webp" />
-                <img src="assets/images/projects/california_ev_analytics.png" alt="California EV Transition and Fuel Station Analytics Interface" class="project-dossier-img" loading="lazy" />
+                <img src="assets/images/projects/california_ev_analytics.png" alt="California Electric Vehicle Transition and Fuel Station Analytics map and dashboard" class="project-image" loading="lazy" width="1280" height="720" />
               </picture>
-              <div class="media-telemetry-overlay">
-                <span class="status-beacon"></span>
-                <span>STATEWIDE SPATIAL PIPELINE</span>
-              </div>
             </div>
-            <div class="project-dossier-body">
-              <div>
-                <span class="project-category-tag">Geospatial Data Science &bull; Clean Energy Infrastructure</span>
-                <h3 class="project-dossier-title">California Electric Vehicle Transition &amp; Fuel Station Analytics</h3>
-                <p class="project-dossier-desc">
-                  An end-to-end geospatial analytical pipeline evaluating 9,129 California Census tracts and 9,591 candidate gas stations to pinpoint electric vehicle charging deserts and prioritize gas-to-EV infrastructure conversions. Developed 0–100 infrastructure-gap and candidate-priority indices using spatial joins, distance buffers, and nearest-neighbor calculations, validated through sensitivity analysis and deployed through an interactive Streamlit console and Folium map layers.
-                </p>
-
-                <div class="project-spec-grid">
-                  <div class="spec-cell">
-                    <span class="spec-label">Dataset Scale</span>
-                    <span class="spec-val">9,129 Tracts / 9,591 Stations</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">Methodology</span>
-                    <span class="spec-val">Spatial Joins &amp; Buffer Radii</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">Scoring Metrics</span>
-                    <span class="spec-val">0–100 Infrastructure Gap &amp; Priority</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">Deployment</span>
-                    <span class="spec-val">Streamlit App &amp; Folium Visualizer</span>
-                  </div>
-                </div>
-
-                <div class="project-tech-chips">
-                  <span class="tech-chip">Python</span>
-                  <span class="tech-chip">GeoPandas</span>
-                  <span class="tech-chip">Streamlit</span>
-                  <span class="tech-chip">Folium</span>
-                  <span class="tech-chip">Spatial Analytics</span>
-                  <span class="tech-chip">Clean Energy Systems</span>
-                </div>
-              </div>
-
-              <div>
-                <a href="https://github.com/BoppingNoodles/california_ev_transition_and_fuel_analytics" target="_blank" rel="noopener noreferrer" class="project-action-link">
-                  <span>Inspect Source Code &amp; Analysis</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <div class="project-details">
+              <h3 class="project-title">California Electric Vehicle Transition &amp; Fuel Station Analytics</h3>
+              <p class="project-description">
+                An end-to-end geospatial analytical pipeline evaluating 9,129 California Census tracts and 9,591 candidate gas stations to pinpoint electric vehicle charging deserts and prioritize gas-to-EV infrastructure conversions. I developed 0–100 infrastructure-gap and candidate-priority indices using spatial joins, distance buffers, and nearest-neighbor calculations, validated through sensitivity analysis.
+              </p>
+              <p class="project-tools">
+                <span class="project-tools-label">Tools:</span> Python, GeoPandas, Streamlit, Folium
+              </p>
+              <div class="project-actions">
+                <a href="https://github.com/BoppingNoodles/california_ev_transition_and_fuel_analytics" target="_blank" rel="noopener noreferrer" class="project-try-link">
+                  <span>Try it</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
+                </a>
+                <a href="https://github.com/BoppingNoodles/california_ev_transition_and_fuel_analytics" target="_blank" rel="noopener noreferrer" class="project-code-link">
+                  GitHub
                 </a>
               </div>
             </div>
           </article>
 
           <!-- Project 2: GIStice League: Food Accessibility Predictor -->
-          <article class="project-dossier-entry">
-            <div class="project-dossier-media">
+          <article class="project-item">
+            <div class="project-image-frame">
               <picture>
                 <source srcset="assets/images/projects/gistice_league.webp" type="image/webp" />
-                <img src="assets/images/projects/gistice_league.png" alt="GIStice League Food Accessibility Predictor Interface" class="project-dossier-img" loading="lazy" />
+                <img src="assets/images/projects/gistice_league.png" alt="GIStice League food accessibility spatial prediction interface" class="project-image" loading="lazy" width="960" height="540" />
               </picture>
-              <div class="media-telemetry-overlay">
-                <span class="status-beacon"></span>
-                <span>SPATIAL REGRESSION &bull; R&sup2; = 0.63</span>
-              </div>
             </div>
-            <div class="project-dossier-body">
-              <div>
-                <span class="project-category-tag">Machine Learning &bull; Spatial Socioeconomic Modeling</span>
-                <h3 class="project-dossier-title">GIStice League: Food Accessibility Predictor</h3>
-                <p class="project-dossier-desc">
-                  A Random Forest regression modeling system predicting urban neighborhood food accessibility indices from multi-source demographic indicators (median household income, racial composition, vehicle access) across San Francisco, Oakland, and Berkeley. Engineered a normalized disparity score contrasting predicted access against actual retail distributions, rendered through an interactive Mapbox GL JS spatial interface for policy simulation.
-                </p>
-
-                <div class="project-spec-grid">
-                  <div class="spec-cell">
-                    <span class="spec-label">Regional Scope</span>
-                    <span class="spec-val">SF, Oakland &amp; Berkeley Tracts</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">Predictive Model</span>
-                    <span class="spec-val">Random Forest (R&sup2; = 0.63)</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">Core Target</span>
-                    <span class="spec-val">Urban Food Access Index</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">Visual Interface</span>
-                    <span class="spec-val">Mapbox GL JS &amp; GeoJSON Layers</span>
-                  </div>
-                </div>
-
-                <div class="project-tech-chips">
-                  <span class="tech-chip">Python</span>
-                  <span class="tech-chip">Scikit-learn</span>
-                  <span class="tech-chip">JavaScript</span>
-                  <span class="tech-chip">Mapbox GL JS</span>
-                  <span class="tech-chip">GIS Modeling</span>
-                  <span class="tech-chip">Pandas</span>
-                </div>
-              </div>
-
-              <div>
-                <a href="https://github.com/davidzhangberkeley/GIStice-League" target="_blank" rel="noopener noreferrer" class="project-action-link">
-                  <span>Inspect Source Code &amp; Mapbox Dashboard</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <div class="project-details">
+              <h3 class="project-title">GIStice League: Food Accessibility Predictor</h3>
+              <p class="project-description">
+                A Random Forest regression modeling system predicting urban neighborhood food accessibility indices from demographic indicators across San Francisco, Oakland, and Berkeley, reaching an R&sup2; of 0.63. I engineered a disparity score contrasting predicted access against actual retail distributions, paired with an interactive map for exploring neighborhood disparities.
+              </p>
+              <p class="project-tools">
+                <span class="project-tools-label">Tools:</span> Python, Scikit-learn, JavaScript, Mapbox GL JS, Pandas
+              </p>
+              <div class="project-actions">
+                <a href="https://davidzhangberkeley.github.io/GIStice-League/" target="_blank" rel="noopener noreferrer" class="project-try-link">
+                  <span>Try it</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
+                </a>
+                <a href="https://github.com/davidzhangberkeley/GIStice-League" target="_blank" rel="noopener noreferrer" class="project-code-link">
+                  GitHub
                 </a>
               </div>
             </div>
@@ -369,393 +180,186 @@
       </div>
     </section>
 
-    <!-- SECTION 2: WORK EXPERIENCE -->
-    <section id="experience" class="section section-divider" aria-label="Work Experience">
+    <!-- SECTION: EXPERIENCE -->
+    <section id="experience" class="section" aria-label="Experience">
       <div class="container">
-        <header class="section-head">
-          <span class="section-eyebrow">Professional Chronicle</span>
-          <h2 class="section-heading">Work Experience</h2>
-          <p class="section-description">
-            Industry roles across government energy regulation, data pipeline engineering, real estate market analytics, and technical education.
-          </p>
+        <header class="section-header">
+          <h2 class="section-title">Experience</h2>
         </header>
 
-        <div class="experience-record">
+        <div class="experience-list">
           <!-- Role 1: California Energy Commission -->
-          <article class="record-item">
-            <div class="record-topbar">
-              <div class="record-entity-group">
-                <div class="record-logo-frame" title="California Energy Commission">
-                  <img src="assets/images/logos/cec_clean.png" width="48" height="48" alt="California Energy Commission Logo" loading="lazy" />
-                </div>
-                <div class="record-title-block">
-                  <h3 class="record-role">Data Analyst Intern</h3>
-                  <span class="record-org">California Energy Commission</span>
-                </div>
-              </div>
-              <div class="record-meta-block">
-                <span class="record-timeline">July 2026 &ndash; Present</span>
-                <span class="record-location">Sacramento, CA</span>
-              </div>
+          <article class="experience-item">
+            <div class="experience-logo-wrap">
+              <img src="assets/images/logos/cec_clean.png" alt="California Energy Commission logo" class="experience-logo-img" loading="lazy" width="48" height="48" />
             </div>
-            <p class="record-summary">
-              Validating petroleum regulatory filings and building cloud SQL pipelines to transform state energy submissions into analytics-ready datasets.
-            </p>
-            <ul class="record-bullets">
-              <li>Validate and process petroleum industry regulatory reports using Excel/VBA macros, verifying data accuracy across datasets covering 80+ California petroleum companies.</li>
-              <li>Query statewide energy datasets using Snowflake SQL to support automated workflows that convert regulatory submissions into clean, analytics-ready datasets.</li>
-            </ul>
-            <div class="record-tags">
-              <span class="record-tag">Snowflake SQL</span>
-              <span class="record-tag">Excel / VBA</span>
-              <span class="record-tag">Energy Regulatory Compliance</span>
-              <span class="record-tag">Data Validation</span>
+            <div class="experience-content">
+              <div class="experience-header-row">
+                <div>
+                  <h3 class="experience-role-title">Data Analyst Intern</h3>
+                  <div class="experience-company">California Energy Commission</div>
+                </div>
+                <div class="experience-meta">July 2026 &ndash; Present &middot; Sacramento, CA</div>
+              </div>
+              <ul class="experience-bullets">
+                <li>Validate petroleum regulatory reports using Excel and VBA macros, checking data accuracy across filings from 80+ California petroleum companies.</li>
+                <li>Query statewide energy datasets with Snowflake SQL to automate workflows converting regulatory submissions into clean datasets.</li>
+              </ul>
             </div>
           </article>
 
           <!-- Role 2: Interlinked -->
-          <article class="record-item">
-            <div class="record-topbar">
-              <div class="record-entity-group">
-                <div class="record-logo-frame record-logo-interlinked" title="Interlinked">
-                  <img src="assets/images/logos/interlinked_black_blue.png" width="48" height="48" alt="Interlinked Logo" loading="lazy" />
-                </div>
-                <div class="record-title-block">
-                  <h3 class="record-role">Data Pipeline Engineer Intern</h3>
-                  <span class="record-org">Interlinked</span>
-                </div>
-              </div>
-              <div class="record-meta-block">
-                <span class="record-timeline">May 2026 &ndash; Present</span>
-                <span class="record-location">Berkeley, CA</span>
-              </div>
+          <article class="experience-item">
+            <div class="experience-logo-wrap">
+              <img src="assets/images/logos/interlinked_pure_black.png" alt="Interlinked logo" class="experience-logo-img" loading="lazy" width="48" height="48" />
             </div>
-            <p class="record-summary">
-              Building and maintaining resilient data ingestion pipelines and ETL workflows supporting core operational data platforms.
-            </p>
-            <div class="record-tags">
-              <span class="record-tag">Python</span>
-              <span class="record-tag">ETL Pipelines</span>
-              <span class="record-tag">Data Ingestion</span>
-              <span class="record-tag">Database Architecture</span>
+            <div class="experience-content">
+              <div class="experience-header-row">
+                <div>
+                  <h3 class="experience-role-title">Data Pipeline Engineer Intern</h3>
+                  <div class="experience-company">Interlinked</div>
+                </div>
+                <div class="experience-meta">May 2026 &ndash; Present &middot; Berkeley, CA</div>
+              </div>
+              <ul class="experience-bullets">
+                <li>Build and maintain data ingestion pipelines and ETL workflows supporting core operational data platforms.</li>
+              </ul>
             </div>
           </article>
 
           <!-- Role 3: Curious Cardinals -->
-          <article class="record-item">
-            <div class="record-topbar">
-              <div class="record-entity-group">
-                <div class="record-logo-frame record-logo-curious-cardinals" title="Curious Cardinals">
-                  <img src="assets/images/logos/curious_cardinals.png" width="48" height="48" alt="Curious Cardinals Logo" loading="lazy" />
-                </div>
-                <div class="record-title-block">
-                  <h3 class="record-role">Technical Mentor</h3>
-                  <span class="record-org">Curious Cardinals</span>
-                </div>
-              </div>
-              <div class="record-meta-block">
-                <span class="record-timeline">May 2026 &ndash; Present</span>
-                <span class="record-location">Remote</span>
-              </div>
+          <article class="experience-item">
+            <div class="experience-logo-wrap">
+              <img src="assets/images/logos/curious_cardinals.png" alt="Curious Cardinals logo" class="experience-logo-img" loading="lazy" width="48" height="48" />
             </div>
-            <p class="record-summary">
-              Delivered 1-on-1 personalized Python mentorship, adapting curriculum to student learning styles and guiding students through building independent coding projects.
-            </p>
-            <ul class="record-bullets">
-              <li>Mentored 2 students in Python programming, adapting customized lesson plans to each student's skill level and guiding them through designing and developing personal coding projects.</li>
-            </ul>
-            <div class="record-tags">
-              <span class="record-tag">Python</span>
-              <span class="record-tag">1-on-1 Mentorship</span>
-              <span class="record-tag">Curriculum Design</span>
-              <span class="record-tag">Project-Based Learning</span>
+            <div class="experience-content">
+              <div class="experience-header-row">
+                <div>
+                  <h3 class="experience-role-title">Technical Mentor</h3>
+                  <div class="experience-company">Curious Cardinals</div>
+                </div>
+                <div class="experience-meta">May 2026 &ndash; Present &middot; Remote</div>
+              </div>
+              <ul class="experience-bullets">
+                <li>Mentored students 1-on-1 in Python programming, adapting lesson plans to each student and guiding them through personal coding projects.</li>
+              </ul>
             </div>
           </article>
 
           <!-- Role 4: IDX Exchange -->
-          <article class="record-item">
-            <div class="record-topbar">
-              <div class="record-entity-group">
-                <div class="record-logo-frame" title="IDX Exchange">
-                  <img src="assets/images/logos/idx_clean.png" width="48" height="48" alt="IDX Exchange Logo" loading="lazy" />
-                </div>
-                <div class="record-title-block">
-                  <h3 class="record-role">Data Analyst Intern</h3>
-                  <span class="record-org">IDX Exchange</span>
-                </div>
-              </div>
-              <div class="record-meta-block">
-                <span class="record-timeline">Mar 2026 &ndash; May 2026</span>
-                <span class="record-location">Remote</span>
-              </div>
+          <article class="experience-item">
+            <div class="experience-logo-wrap">
+              <img src="assets/images/logos/idx_clean.png" alt="IDX Exchange logo" class="experience-logo-img" loading="lazy" width="48" height="48" />
             </div>
-            <p class="record-summary">
-              Engineered large-scale real estate ETL pipelines and built multi-level Tableau BI dashboards to evaluate market pricing and agent performance.
-            </p>
-            <ul class="record-bullets">
-              <li>Built a Python/Pandas pipeline cleaning and merging 500,000+ real estate records, improving data reliability by 10% through IQR-based outlier detection.</li>
-              <li>Ran exploratory data analysis on regional housing trends across 50+ cities using MySQL, evaluating sold-to-list ratios and price-per-square-foot metrics.</li>
-              <li>Built 4 interactive Tableau dashboards tracking pricing movements, agent productivity rankings, and close-to-list ratio comparisons across ZIP, city, and county levels.</li>
-            </ul>
-            <div class="record-tags">
-              <span class="record-tag">Python</span>
-              <span class="record-tag">Pandas</span>
-              <span class="record-tag">MySQL</span>
-              <span class="record-tag">Tableau</span>
-              <span class="record-tag">Real Estate Analytics</span>
-              <span class="record-tag">IQR Outlier Detection</span>
+            <div class="experience-content">
+              <div class="experience-header-row">
+                <div>
+                  <h3 class="experience-role-title">Data Analyst Intern</h3>
+                  <div class="experience-company">IDX Exchange</div>
+                </div>
+                <div class="experience-meta">Mar 2026 &ndash; May 2026 &middot; Remote</div>
+              </div>
+              <ul class="experience-bullets">
+                <li>Built a Python and Pandas pipeline cleaning and merging 500,000+ real estate records, improving reliability with IQR outlier detection.</li>
+                <li>Conducted exploratory analysis across 50+ cities using MySQL to evaluate sold-to-list ratios and price-per-square-foot metrics.</li>
+                <li>Created 4 Tableau dashboards tracking regional housing price movements, agent productivity, and list ratios.</li>
+              </ul>
             </div>
           </article>
 
-          <!-- Role 5: UC Berkeley Data Discovery / HERO2 -->
-          <article class="record-item">
-            <div class="record-topbar">
-              <div class="record-entity-group">
-                <div class="record-logo-frame" title="HERO2 / UC Berkeley Data Discovery">
-                  <img src="assets/images/logos/hero2_clean.png" width="48" height="48" alt="HERO2 Logo" loading="lazy" />
-                </div>
-                <div class="record-title-block">
-                  <h3 class="record-role">Software Engineer</h3>
-                  <span class="record-org">UC Berkeley Data Discovery Program &bull; HERO2</span>
-                </div>
-              </div>
-              <div class="record-meta-block">
-                <span class="record-timeline">Jan 2026 &ndash; Apr 2026</span>
-                <span class="record-location">Berkeley, CA</span>
-              </div>
+          <!-- Role 5: HERO2 / Data Discovery Program -->
+          <article class="experience-item">
+            <div class="experience-logo-wrap">
+              <img src="assets/images/logos/hero2_clean.png" alt="HERO2 logo" class="experience-logo-img" loading="lazy" width="48" height="48" />
             </div>
-            <p class="record-summary">
-              Built behavioral tracking telemetry and dynamic carbon emission visualization algorithms for mobile sustainability platforms.
-            </p>
-            <ul class="record-bullets">
-              <li>Built a behavioral analytics pipeline with Firebase Analytics tracking user engagement patterns including dwell time and event triggers.</li>
-              <li>Engineered a dynamic emissions ring chart in Flutter comparing daily individual CO2 output against a rolling 30-day average benchmark.</li>
-              <li>Improved personalized emissions baseline accuracy by 33% by replacing a static 90-day calculation with a 30-day rolling average metric across the full stack.</li>
-            </ul>
-            <div class="record-tags">
-              <span class="record-tag">Flutter</span>
-              <span class="record-tag">Firebase Analytics</span>
-              <span class="record-tag">Behavioral Analytics</span>
-              <span class="record-tag">Emissions Modeling</span>
+            <div class="experience-content">
+              <div class="experience-header-row">
+                <div>
+                  <h3 class="experience-role-title">Software Engineer</h3>
+                  <div class="experience-company">Data Discovery Program &middot; HERO2</div>
+                </div>
+                <div class="experience-meta">Jan 2026 &ndash; Apr 2026 &middot; Berkeley, CA</div>
+              </div>
+              <ul class="experience-bullets">
+                <li>Built a behavioral tracking pipeline with Firebase Analytics to monitor user engagement patterns.</li>
+                <li>Created a dynamic carbon emissions chart in Flutter comparing daily individual output against a 30-day benchmark.</li>
+                <li>Improved baseline accuracy by 33% by transitioning from a static 90-day calculation to a 30-day rolling average.</li>
+              </ul>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: TECHNICAL BACKGROUND & COMPETENCIES -->
-    <section id="background" class="section section-divider" aria-label="Technical Background &amp; Competencies">
-      <div class="container">
-        <header class="section-head">
-          <span class="section-eyebrow">Profile &amp; Systems Stack</span>
-          <h2 class="section-heading">Technical Background</h2>
-          <p class="section-description">
-            Academic foundation, team leadership, and functional competencies structured across geospatial, pipeline, and modeling domains.
+    <!-- SECTION: ABOUT -->
+    <section id="about" class="section" aria-label="About">
+      <div class="container about-grid">
+        <div class="about-text">
+          <header class="section-header" style="margin-bottom: var(--space-md);">
+            <h2 class="section-title">About</h2>
+          </header>
+          <p>
+            I study Data Science with a focus on data engineering, spatial analysis, and applied machine learning. I enjoy taking messy public datasets and structuring them into reliable pipelines and tools that inform decision-making.
           </p>
-        </header>
-
-        <div class="background-matrix-layout">
-          <!-- Left: Portrait & Core Dossier -->
-          <div class="bio-dossier-card">
-            <div class="portrait-frame">
-              <picture>
-                <source srcset="assets/images/ProfessionalPhoto.webp" type="image/webp" />
-                <img src="assets/images/ProfessionalPhoto.png" alt="Caden Luu Portrait" class="portrait-img" id="profile-img" loading="lazy" />
-              </picture>
-              <div class="portrait-telemetry-badge">UC BERKELEY // '28</div>
-            </div>
-
-            <div class="bio-narrative">
-              <p class="bio-lead">
-                I'm <strong>Caden Luu</strong>, an undergraduate studying Data Science at the <strong>University of California, Berkeley</strong>.
-              </p>
-              <p class="bio-sub">
-                My work centers on the intersection of data engineering, spatial analysis, and applied machine learning. I build pipelines that turn messy state regulatory filings, real estate transactions, and spatial datasets into verified, decision-grade models.
-              </p>
-              <p class="bio-sub">
-                Beyond research and software, I serve as a <strong>Project Manager for Open Project @ UC Berkeley</strong> leading technical teams on client-facing initiatives, and I am an <strong>Eagle Scout</strong>.
-              </p>
-            </div>
-
-            <div class="key-attribute-rail">
-              <div class="attr-line">
-                <span class="attr-name">University</span>
-                <span class="attr-detail">UC Berkeley ('28)</span>
-              </div>
-              <div class="attr-line">
-                <span class="attr-name">Domain Focus</span>
-                <span class="attr-detail">Climate Tech &bull; Energy Regs</span>
-              </div>
-              <div class="attr-line">
-                <span class="attr-name">Leadership</span>
-                <span class="attr-detail">PM @ Open Project &bull; Eagle Scout</span>
-              </div>
-              <div class="attr-line">
-                <span class="attr-name">Geographic Base</span>
-                <span class="attr-detail">Berkeley / Bay Area, CA</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Functional Competency Domains -->
-          <div class="competency-domains">
-            <!-- Domain 1: Geospatial & Spatial Systems -->
-            <div class="domain-group">
-              <div class="domain-title-bar">
-                <span class="domain-name">Geospatial &amp; Spatial Systems</span>
-                <span class="domain-index">DOMAIN // 01</span>
-              </div>
-              <div class="domain-chips">
-                <span class="competency-chip">GeoPandas</span>
-                <span class="competency-chip">Folium</span>
-                <span class="competency-chip">Mapbox GL JS</span>
-                <span class="competency-chip">Spatial Joins</span>
-                <span class="competency-chip">Buffer Radius Analysis</span>
-                <span class="competency-chip">Nearest-Neighbor Modeling</span>
-                <span class="competency-chip">Census Tract Analytics</span>
-              </div>
-            </div>
-
-            <!-- Domain 2: Data Pipelines & Cloud Infrastructure -->
-            <div class="domain-group">
-              <div class="domain-title-bar">
-                <span class="domain-name">Data Pipelines &amp; Cloud Infrastructure</span>
-                <span class="domain-index">DOMAIN // 02</span>
-              </div>
-              <div class="domain-chips">
-                <span class="competency-chip">Snowflake SQL</span>
-                <span class="competency-chip">PostgreSQL</span>
-                <span class="competency-chip">MySQL</span>
-                <span class="competency-chip">Pandas &amp; NumPy</span>
-                <span class="competency-chip">Docker</span>
-                <span class="competency-chip">IQR Outlier Detection</span>
-                <span class="competency-chip">ETL Pipeline Architecture</span>
-              </div>
-            </div>
-
-            <!-- Domain 3: Machine Learning & Modeling -->
-            <div class="domain-group">
-              <div class="domain-title-bar">
-                <span class="domain-name">Machine Learning &amp; Modeling</span>
-                <span class="domain-index">DOMAIN // 03</span>
-              </div>
-              <div class="domain-chips">
-                <span class="competency-chip">Scikit-learn</span>
-                <span class="competency-chip">PyTorch</span>
-                <span class="competency-chip">Random Forest Regression</span>
-                <span class="competency-chip">Tableau BI</span>
-                <span class="competency-chip">Streamlit</span>
-                <span class="competency-chip">Matplotlib &amp; Seaborn</span>
-                <span class="competency-chip">Excel / VBA Automation</span>
-              </div>
-            </div>
-
-            <!-- Domain 4: Core Development & Tooling -->
-            <div class="domain-group">
-              <div class="domain-title-bar">
-                <span class="domain-name">Core Development &amp; Tooling</span>
-                <span class="domain-index">DOMAIN // 04</span>
-              </div>
-              <div class="domain-chips">
-                <span class="competency-chip">Python</span>
-                <span class="competency-chip">JavaScript</span>
-                <span class="competency-chip">Flutter</span>
-                <span class="competency-chip">Git &amp; GitHub</span>
-                <span class="competency-chip">Jupyter Notebook</span>
-                <span class="competency-chip">Firebase Analytics</span>
-              </div>
-            </div>
-          </div>
+          <p>
+            Outside of coursework, I serve as a Project Manager for Open Project leading client-facing student engineering teams, and I am an Eagle Scout.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 4: CONTACT & COLLABORATION -->
-    <section id="contact" class="section section-divider" aria-label="Contact &amp; Collaboration">
-      <div class="container">
-        <div class="contact-dossier-panel">
-          <div class="contact-info-col">
-            <span class="section-eyebrow">Direct Contact</span>
-            <h3>Connect &amp; Collaborate</h3>
-            <p>
-              I am actively seeking technical data science internships, research collaborations, and engineering discussions for Summer 2027. Reach out directly via LinkedIn or explore my public repositories.
+        <div class="about-skills-block">
+          <h3 class="about-skills-title">Skills</h3>
+          <div class="skills-lines">
+            <p class="skill-line">
+              <span class="skill-category">Spatial:</span> GeoPandas, Folium, Mapbox GL JS, buffer analysis, spatial joins
+            </p>
+            <p class="skill-line">
+              <span class="skill-category">Pipelines &amp; Cloud:</span> Snowflake SQL, PostgreSQL, MySQL, Pandas, NumPy, Docker
+            </p>
+            <p class="skill-line">
+              <span class="skill-category">Modeling &amp; Analytics:</span> Scikit-learn, Random Forest regression, Tableau, Streamlit
+            </p>
+            <p class="skill-line">
+              <span class="skill-category">Development:</span> Python, JavaScript, Flutter, Git, Jupyter
             </p>
           </div>
-
-          <div class="contact-channels-grid">
-            <a href="https://linkedin.com/in/caden-luu" target="_blank" rel="noopener noreferrer" class="contact-channel-card">
-              <div class="channel-identity">
-                <div class="channel-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="channel-title">LinkedIn</div>
-                  <div class="channel-sub">linkedin.com/in/caden-luu</div>
-                </div>
-              </div>
-              <span class="channel-action-cue">Connect &rarr;</span>
-            </a>
-
-            <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="contact-channel-card">
-              <div class="channel-identity">
-                <div class="channel-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="channel-title">GitHub</div>
-                  <div class="channel-sub">github.com/BoppingNoodles</div>
-                </div>
-              </div>
-              <span class="channel-action-cue">Explore &rarr;</span>
-            </a>
-
-            <a href="Caden_Luu_Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-channel-card">
-              <div class="channel-identity">
-                <div class="channel-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="12" y1="18" x2="12" y2="12"></line>
-                    <line x1="9" y1="15" x2="15" y2="15"></line>
-                  </svg>
-                </div>
-                <div>
-                  <div class="channel-title">Curriculum Vitae / Resume</div>
-                  <div class="channel-sub">Caden_Luu_Resume.pdf (Download)</div>
-                </div>
-              </div>
-              <span class="channel-action-cue">Download &rarr;</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>
+
+    <!-- SECTION: CONTACT -->
+    <section id="contact" class="section" aria-label="Contact">
+      <div class="container contact-wrap">
+        <header class="section-header" style="margin-bottom: var(--space-sm);">
+          <h2 class="section-title">Contact</h2>
+        </header>
+        <p class="contact-text">
+          I'm open to discussing data pipelines, spatial modeling projects, and internship opportunities for Summer 2027.
+        </p>
+        <div class="contact-methods">
+          <a href="mailto:cadenhuyl@gmail.com" class="contact-email-link">
+            <span>cadenhuyl@gmail.com</span>
+          </a>
+          <a href="https://linkedin.com/in/caden-luu" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+            LinkedIn
+          </a>
+          <a href="https://github.com/BoppingNoodles" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- FOOTER -->
+  <!-- Footer -->
   <footer class="main-footer">
     <div class="container footer-inner">
-      <div class="footer-datum">
-        <p class="footer-copy">&copy; <span id="current-year">2026</span> Caden Luu. All rights reserved.</p>
-        <span class="footer-coordinates">37.8719&deg; N, 122.2585&deg; W &bull; UC BERKELEY DATA SCIENCE</span>
-      </div>
-      <div>
-        <a href="#hero" class="back-to-top-btn" aria-label="Back to top">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-          </svg>
-          <span>Top</span>
-        </a>
-      </div>
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Caden Luu.</p>
+      <a href="#hero" class="back-to-top-link">Back to top &uarr;</a>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=10"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>

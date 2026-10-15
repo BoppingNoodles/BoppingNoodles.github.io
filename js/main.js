@@ -1,43 +1,30 @@
 /**
- * Main Portfolio Interactions:
- * - WebP Feature Detection
- * - Scrollspy Active Nav Highlighting (RAF-throttled)
- * - Smooth Scrolling with Header Offset
- * - Scroll-Triggered Reveal Animations (IntersectionObserver)
- * - Mobile Navigation Menu Toggle
- * - Profile Image Error Handling
+ * CADEN LUU — PORTFOLIO INTERACTIONS
+ * Minimal, high-performance interactions:
+ * - Dynamic copyright year
+ * - Mobile drawer & backdrop toggle
+ * - Smooth scroll with fixed header offset
+ * - Scrollspy active section highlighting
+ * - Image fallback error handling
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // WebP feature detection for CSS background fallback
-  const checkWebP = () => {
-    const canvas = document.createElement('canvas');
-    if (canvas.getContext && canvas.getContext('2d')) {
-      const isWebP = canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
-      if (!isWebP) {
-        document.documentElement.classList.add('no-webp');
-      }
-    }
-  };
-  checkWebP();
-
   // Update footer year dynamically
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Profile image error handling (replaces inline onerror)
+  // Profile image error handling
   const profileImg = document.getElementById('profile-img');
-  const photoPlaceholder = document.getElementById('photo-placeholder');
-  if (profileImg && photoPlaceholder) {
+  if (profileImg) {
     profileImg.addEventListener('error', () => {
-      profileImg.parentElement.style.display = 'none'; // hide <picture>
-      photoPlaceholder.style.display = 'flex';
+      // If webp/png fails, fall back to parent frame indicator
+      profileImg.style.opacity = '0.5';
     });
   }
 
-  // Mobile Menu Toggle
+  // Mobile Menu Navigation Drawer
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const mobileBackdrop = document.getElementById('mobile-backdrop');
@@ -50,7 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileBtn.classList.toggle('active', isOpen);
       if (mainHeader) mainHeader.classList.toggle('drawer-open', isOpen);
       if (mobileBackdrop) mobileBackdrop.classList.toggle('open', isOpen);
-      document.body.classList.toggle('menu-open', isOpen);
       document.body.style.overflow = isOpen ? 'hidden' : '';
     };
 
@@ -60,14 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileBackdrop.addEventListener('click', () => toggleMenu(false));
     }
 
-    // Close mobile drawer when clicking any nav link
+    // Close drawer when clicking mobile nav links
     const mobileLinks = document.querySelectorAll('.mobile-nav-link');
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => toggleMenu(false));
     });
   }
 
-  // Smooth Scroll with Header Offset for Desktop & Mobile Links
+  // Smooth Scrolling with Header Offset
   const navLinks = document.querySelectorAll('a[href^="#"]');
   navLinks.forEach(anchor => {
     anchor.addEventListener('click', function(e) {
@@ -77,9 +63,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        const headerHeight = document.getElementById('main-header')?.offsetHeight || 72;
+        const headerHeight = document.getElementById('main-header')?.offsetHeight || 64;
         const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.scrollY - headerHeight + 10;
+        const offsetPosition = elementPosition + window.scrollY - headerHeight - 12;
 
         window.scrollTo({
           top: offsetPosition,
@@ -89,78 +75,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // IntersectionObserver for Scroll-Triggered Fade-In Elements
-  const revealElements = document.querySelectorAll('.reveal-on-scroll');
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          // Unobserve once revealed for performance
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      root: null,
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
-    }
-  );
-
-  revealElements.forEach(el => revealObserver.observe(el));
-
-  // Scrollspy: Highlight Active Nav Link on Scroll (RAF-throttled)
+  // Scrollspy: Highlight Active Nav Link based on visible sections
   const sections = document.querySelectorAll('section[id]');
-  const desktopNavItems = document.querySelectorAll('.nav-links .nav-link');
-  const mobileNavItems = document.querySelectorAll('.mobile-nav-links .mobile-nav-link');
+  const desktopNavLinks = document.querySelectorAll('.nav-link');
 
-  let scrollTicking = false;
-
-  function updateActiveNav() {
-    const scrollPosition = window.scrollY;
-    const headerHeight = document.getElementById('main-header')?.offsetHeight || 72;
-
-    let currentSectionId = '';
-
+  const onScroll = () => {
+    const scrollPos = window.scrollY + 100;
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - headerHeight - 60;
-      const sectionHeight = section.offsetHeight;
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        currentSectionId = section.getAttribute('id');
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+
+      if (scrollPos >= top && scrollPos < top + height) {
+        desktopNavLinks.forEach(link => {
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
       }
     });
-
-    // Update desktop nav
-    desktopNavItems.forEach(link => {
-      const sectionAttr = link.getAttribute('data-section');
-      if (sectionAttr === currentSectionId) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
-
-    // Update mobile nav
-    mobileNavItems.forEach(link => {
-      const sectionAttr = link.getAttribute('data-section');
-      if (sectionAttr === currentSectionId) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
-
-    scrollTicking = false;
-  }
-
-  function onScroll() {
-    if (!scrollTicking) {
-      requestAnimationFrame(updateActiveNav);
-      scrollTicking = true;
-    }
-  }
+  };
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  updateActiveNav();
+  onScroll();
 });

@@ -36,7 +36,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
+  const setActiveNav = (id) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+    });
+  };
+
   const onScroll = () => {
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom && sections.length > 0) {
+      setActiveNav(sections[sections.length - 1].getAttribute('id'));
+      return;
+    }
+
     const scrollPos = window.scrollY + 140;
 
     sections.forEach((section) => {
@@ -45,13 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const id = section.getAttribute('id');
 
       if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach((link) => {
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
+        setActiveNav(id);
       }
     });
   };

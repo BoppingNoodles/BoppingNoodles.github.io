@@ -58,4 +58,84 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Google Analytics 4 custom engagement tracking
+  const trackEvent = (eventName, params = {}) => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  };
+
+  const clickTrackers = [
+    {
+      selector: '.nav-link, .mobile-nav-link, .back-to-top-link',
+      eventName: 'nav_click',
+      getParams: (el) => ({
+        link_text: el.textContent.trim(),
+        target_section: el.getAttribute('href') || '',
+      }),
+    },
+    {
+      selector: '.btn-primary, .btn-secondary',
+      eventName: 'cta_click',
+      getParams: (el) => ({
+        button_text: el.textContent.trim(),
+        target_section: el.getAttribute('href') || '',
+      }),
+    },
+    {
+      selector: '.nav-resume-link, .mobile-resume-link',
+      eventName: 'resume_click',
+      getParams: (el) => ({
+        link_location: el.classList.contains('mobile-resume-link') ? 'mobile_drawer' : 'header',
+      }),
+    },
+    {
+      selector: '.project-try-link, .project-code-link',
+      eventName: 'project_link_click',
+      getParams: (el) => {
+        const card = el.closest('.project-card');
+        const title = card ? card.querySelector('.project-title')?.textContent.trim() : '';
+        return {
+          project_title: title || 'unknown',
+          link_type: el.classList.contains('project-try-link') ? 'try_it' : 'github',
+          link_url: el.getAttribute('href') || '',
+        };
+      },
+    },
+    {
+      selector: '.contact-email-link, .contact-social-link',
+      eventName: 'contact_click',
+      getParams: (el) => ({
+        contact_method: el.getAttribute('href')?.startsWith('mailto:')
+          ? 'email'
+          : el.textContent.trim().toLowerCase(),
+        link_url: el.getAttribute('href') || '',
+      }),
+    },
+  ];
+
+  clickTrackers.forEach(({ selector, eventName, getParams }) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.addEventListener('click', () => trackEvent(eventName, getParams(el)));
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const seenSections = new Set();
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute('id');
+          if (entry.isIntersecting && id && !seenSections.has(id)) {
+            seenSections.add(id);
+            trackEvent('section_view', { section_id: id });
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
 });

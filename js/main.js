@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       selector: '.project-try-link, .project-code-link',
       eventName: 'project_link_click',
       getParams: (el) => {
-        const card = el.closest('.project-card');
+        const card = el.closest('.project-item');
         const title = card ? card.querySelector('.project-title')?.textContent.trim() : '';
         return {
           project_title: title || 'unknown',

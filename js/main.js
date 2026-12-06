@@ -36,13 +36,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
+  let lockedTargetId = null;
+  let scrollUnlockTimer = null;
+
+  const unlockScrollspy = () => {
+    lockedTargetId = null;
+    clearTimeout(scrollUnlockTimer);
+    scrollUnlockTimer = null;
+  };
+
+  const lockScrollspyFor = (id) => {
+    lockedTargetId = id;
+    clearTimeout(scrollUnlockTimer);
+    scrollUnlockTimer = setTimeout(unlockScrollspy, 150);
+  };
+
   const setActiveNav = (id) => {
     navLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
     });
   };
 
+  document.querySelectorAll('.nav-link, .btn-primary, .btn-secondary, .back-to-top-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#') || href.length < 2) return;
+      const targetId = href.slice(1);
+      setActiveNav(targetId);
+      lockScrollspyFor(targetId);
+    });
+  });
+
   const onScroll = () => {
+    if (lockedTargetId) {
+      clearTimeout(scrollUnlockTimer);
+      scrollUnlockTimer = setTimeout(unlockScrollspy, 150);
+      return;
+    }
+
     const atBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     if (atBottom && sections.length > 0) {

@@ -626,6 +626,13 @@ a:hover {
   white-space: nowrap;
 }
 
+.experience-summary {
+  margin-top: var(--space-xs);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
 .experience-bullets {
   margin-top: var(--space-xs);
   list-style: disc;

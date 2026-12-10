@@ -122,13 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }),
     },
     {
-      selector: '.nav-resume-link, .mobile-resume-link',
-      eventName: 'resume_click',
-      getParams: (el) => ({
-        link_location: el.classList.contains('mobile-resume-link') ? 'mobile_drawer' : 'header',
-      }),
-    },
-    {
       selector: '.project-try-link, .project-code-link',
       eventName: 'project_link_click',
       getParams: (el) => {
